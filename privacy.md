@@ -36,4 +36,4 @@ We may update this policy from time to time. The latest version is always availa
 
 ## Contact
 
-If you have questions about this policy, contact us at [YOUR CONTACT EMAIL].
+If you have questions about this policy, contact us at idimitrovsv@gmail.com.
