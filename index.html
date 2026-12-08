@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snake Maze Run</title>
   <meta name="description" content="Snake Maze Run – guide your snake through forest mazes across the seasons.">
-  <link rel="icon" href="icon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icon-web.jpg">
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
@@ -23,10 +24,11 @@
       text-align: center;
     }
     img.icon {
-      width: 160px;
-      height: 160px;
-      border-radius: 36px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+      width: min(320px, 72vw);
+      height: auto;
+      aspect-ratio: 1;
+      border-radius: 18%;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
     }
     h1 {
       margin: 28px 0 8px;
@@ -58,7 +60,7 @@
   </style>
 </head>
 <body>
-  <img class="icon" src="icon.png" alt="Snake Maze Run icon">
+  <img class="icon" src="icon-web.jpg" width="320" height="320" alt="Snake Maze Run icon">
   <h1>Snake Maze Run</h1>
   <p class="tagline">
     Guide your snake through forest mazes, from spring blossoms to autumn storms and winter ice.
