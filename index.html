@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snake Maze Run</title>
-  <meta name="description" content="Snake Maze Run – guide your snake through forest mazes across the seasons.">
+  <meta name="description" content="Snake Maze Run – a mobile maze game made by one developer working with AI. Guide your snake through forest mazes across the seasons.">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="icon-web.jpg">
   <style>
@@ -57,16 +57,211 @@
       color: #8a8aa0;
     }
     footer a { color: #b8b8cc; }
+    .hero {
+      position: relative;
+      width: min(860px, 100%);
+      aspect-ratio: 860 / 540;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero .icon { position: relative; z-index: 1; width: min(300px, 36%); }
+    .net {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .net line, .net polygon {
+      fill: none;
+      stroke: rgba(195, 184, 255, 0.35);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 6;
+      vector-effect: non-scaling-stroke;
+      animation: net-flow 1.6s linear infinite;
+    }
+    .net polygon { stroke: rgba(46, 197, 255, 0.25); }
+    @keyframes net-flow { to { stroke-dashoffset: -20; } }
+    .tips { list-style: none; margin: 0; padding: 0; }
+    .tip {
+      --c: #8b5cff;
+      position: absolute;
+      z-index: 2;
+      width: 200px;
+      transform: translate(-50%, -50%);
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(20, 20, 40, 0.92);
+      border: 2px solid var(--c);
+      box-shadow: 0 0 16px color-mix(in srgb, var(--c) 55%, transparent);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.35;
+      text-align: left;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      animation: tip-float 4s ease-in-out infinite;
+    }
+    .tip span { font-size: 1.5rem; }
+    .t1 { --c: #3dffa8; left: 17%; top: 15%; }
+    .t2 { --c: #ff4fd8; left: 11%; top: 50%; animation-delay: -0.7s; }
+    .t3 { --c: #7ddc5a; left: 17%; top: 85%; animation-delay: -1.4s; }
+    .t4 { --c: #ffd23f; left: 83%; top: 15%; animation-delay: -2.1s; }
+    .t5 { --c: #ffb02e; left: 89%; top: 50%; animation-delay: -2.8s; }
+    .t6 { --c: #2ec5ff; left: 83%; top: 85%; animation-delay: -3.5s; }
+    .t7 {
+      --c: #b388ff;
+      left: 50%;
+      top: 97%;
+      width: 270px;
+      border-style: dashed;
+      background: linear-gradient(135deg, rgba(60, 20, 90, 0.95), rgba(20, 20, 50, 0.95));
+      font-style: italic;
+      color: #e2d4ff;
+      animation: tip-float 4s ease-in-out infinite, mystery-glow 3s ease-in-out infinite;
+    }
+    @keyframes mystery-glow {
+      50% { box-shadow: 0 0 28px #b388ff, 0 0 48px rgba(255, 79, 216, 0.45); }
+    }
+    .net .mystery-line { stroke: rgba(179, 136, 255, 0.55); }
+    @keyframes tip-float {
+      50% { transform: translate(-50%, calc(-50% - 6px)); }
+    }
+    @media (max-width: 760px) {
+      .hero { flex-direction: column; aspect-ratio: auto; }
+      .hero .icon { width: min(300px, 72vw); }
+      .net { display: none; }
+      .tips {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+        width: 100%;
+        margin-top: 24px;
+      }
+      .tip { position: static; width: auto; transform: none; animation: none; font-size: 0.9rem; }
+      .t7 { grid-column: 1 / -1; animation: mystery-glow 3s ease-in-out infinite; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tip, .t7, .net line, .net polygon { animation: none; }
+    }
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 16px;
+      margin: 28px 0 8px;
+    }
+    .title-row h1 { margin: 0; }
+    .ai-pill {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff4fd8, #8b5cff, #2ec5ff, #3dffa8, #ffd23f, #ff4fd8);
+      background-size: 300% 100%;
+      animation: ai-shine 6s linear infinite;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 0 18px rgba(139, 92, 255, 0.65), 0 0 36px rgba(46, 197, 255, 0.35);
+      white-space: nowrap;
+    }
+    @keyframes ai-shine {
+      to { background-position: 300% 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ai-pill { animation: none; }
+    }
+    .ai { margin-top: 48px; max-width: 720px; }
+    .ai h2 { margin: 0 0 8px; font-size: 1.5rem; color: #e8e8f0; }
+    .ai > p { margin: 0 auto 24px; max-width: 520px; line-height: 1.55; color: #b8b8cc; }
+    .ai-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      text-align: left;
+    }
+    .ai-card {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ai-card h3 { margin: 0 0 6px; font-size: 1rem; color: #e8e8f0; }
+    .ai-card p { margin: 0; font-size: 0.95rem; line-height: 1.5; color: #a8a8bc; }
+    .support { margin-top: 40px; color: #b8b8cc; }
+    .support h2 { margin: 0 0 8px; font-size: 1.2rem; color: #e8e8f0; }
+    .support a { color: #a6e08a; }
   </style>
 </head>
 <body>
-  <img class="icon" src="icon-web.jpg" width="320" height="320" alt="Snake Maze Run icon">
-  <h1>Snake Maze Run</h1>
+  <div class="hero">
+    <svg class="net" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <g class="spokes">
+        <line x1="50" y1="50" x2="17" y2="15"/>
+        <line x1="50" y1="50" x2="11" y2="50"/>
+        <line x1="50" y1="50" x2="17" y2="85"/>
+        <line x1="50" y1="50" x2="83" y2="15"/>
+        <line x1="50" y1="50" x2="89" y2="50"/>
+        <line x1="50" y1="50" x2="83" y2="85"/>
+        <line class="mystery-line" x1="50" y1="50" x2="50" y2="97"/>
+      </g>
+      <polygon class="ring" points="17,15 50,3 83,15 89,50 83,85 50,97 17,85 11,50"/>
+    </svg>
+    <img class="icon" src="icon-web.jpg" width="320" height="320" alt="Snake Maze Run icon">
+    <ul class="tips">
+      <li class="tip t1"><span>🐌</span> Eat snails, then hold to boost</li>
+      <li class="tip t2"><span>🍄</span> Avoid mushrooms – they're poisonous</li>
+      <li class="tip t3"><span>🌲</span> Don't crash into the trees</li>
+      <li class="tip t4"><span>🔑</span> Grab the key to open the lock</li>
+      <li class="tip t5"><span>🪙</span> Collect coins and open chests</li>
+      <li class="tip t6"><span>🐀</span> Chase the rat – it stole the key!</li>
+      <li class="tip t7"><span>🔮</span> Something else stirs in the forest… every season hides new secrets</li>
+    </ul>
+  </div>
+  <div class="title-row">
+    <h1>Snake Maze Run</h1>
+    <span class="ai-pill">✨ Made with AI</span>
+  </div>
   <p class="tagline">
     Guide your snake through forest mazes, from spring blossoms to autumn storms and winter ice.
     Collect coins, open treasure chests and find the way out.
   </p>
   <span class="badge">Coming soon to the App Store and Google Play</span>
+
+  <section class="ai">
+    <h2>One developer + AI</h2>
+    <p>
+      Snake Maze Run is an experiment in what a single person can build together with AI.
+      A human designed the game and built it hand in hand with AI tools, from the first
+      line of code to the finished levels.
+    </p>
+    <div class="ai-grid">
+      <div class="ai-card">
+        <h3>Human vision</h3>
+        <p>The idea, the forest world, the seasons and every gameplay decision come from the developer.</p>
+      </div>
+      <div class="ai-card">
+        <h3>Built with AI</h3>
+        <p>The game code was written together with Claude, an AI assistant, working as a coding partner.</p>
+      </div>
+      <div class="ai-card">
+        <h3>Tuned by playing</h3>
+        <p>Every maze is played, tested and adjusted by hand until it feels right.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="support">
+    <h2>Support</h2>
+    <p>Questions, problems or ideas? Write to <a href="mailto:idimitrovsv@gmail.com">idimitrovsv@gmail.com</a>.</p>
+  </section>
 
   <footer>
     <a href="privacy">Privacy Policy</a>
